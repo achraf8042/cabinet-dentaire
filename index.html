@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabinet Dentaire Dr. Martin - Soins Dentaires de Qualité</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #64b5f6;
+            --accent-color: #00bcd4;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --success: #28a745;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="0,0 1000,0 1000,100 0,80"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            border: none;
+            padding: 15px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn-primary:hover {
+            background: #00acc1;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,188,212,0.3);
+        }
+
+        /* Sections */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        /* Services */
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            border: 1px solid #f1f3f4;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .service-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        /* About */
+        .about-img {
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .stats {
+            background: var(--bg-light);
+            padding: 4rem 0;
+            margin: 4rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Pricing */
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 3px solid var(--accent-color);
+        }
+
+        .pricing-card.featured::before {
+            content: 'POPULAIRE';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .form-control, .form-select {
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(44, 90, 160, 0.25);
+        }
+
+        /* Map */
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer h5 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .floating-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+                margin-top: 2rem;
+            }
+        }
+
+        /* Contact Info */
+        .contact-info {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item i {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#accueil">
+                <i class="fas fa-tooth"></i> Cabinet Dentaire Dr. Martin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#accueil">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#apropos">À Propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tarifs">Tarifs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#rendez-vous">Rendez-vous</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1>Votre Sourire, Notre Priorité</h1>
+                        <p>Des soins dentaires de qualité supérieure dans un environnement moderne et chaleureux. Prenez rendez-vous dès aujourd'hui pour une consultation personnalisée.</p>
+                        <a href="#rendez-vous" class="btn btn-primary btn-lg">
+                            <i class="fas fa-calendar-alt me-2"></i>Prendre Rendez-vous
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 p-3" data-aos="fade-left">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6RM-oaddBjSTD1tQn2ZlARAnJCO_ZEe7R-kTsNB1bYeDYCsdsriAi2g4&s" alt="dentist picture" class="img-fluid w-100">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">Nos Services</div>
+            <div class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Une gamme complète de soins dentaires pour toute la famille
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-tooth"></i>
+                        </div>
+                        <h4>Soins Généraux</h4>
+                        <p>Examens de routine, nettoyages professionnels, obturations et traitements préventifs pour maintenir une santé bucco-dentaire optimale.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <h4>Dentisterie Esthétique</h4>
+                        <p>Blanchiment dentaire, facettes, couronnes céramiques et autres traitements pour vous offrir le sourire de vos rêves.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4>Chirurgie Orale</h4>
+                        <p>Extractions, implants dentaires, greffes osseuses et autres interventions chirurgicales dans un environnement sécurisé.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h4>Dentisterie Pédiatrique</h4>
+                        <p>Soins spécialisés pour enfants dans une atmosphère rassurante et ludique, pour créer une expérience positive.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-align-center"></i>
+                        </div>
+                        <h4>Orthodontie</h4>
+                        <p>Appareils dentaires traditionnels et invisibles pour corriger l'alignement des dents et améliorer votre sourire.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="700">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Urgences Dentaires</h4>
+                        <p>Service d'urgence disponible pour traiter rapidement les douleurs dentaires et les traumatismes bucco-dentaires.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="apropos" class="section-padding bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="about-content">
+                        <div class="section-title text-start">À Propos du Dr. Martin</div>
+                        <p class="lead">Avec plus de 15 ans d'expérience, le Dr. Martin s'engage à fournir des soins dentaires exceptionnels dans une atmosphère confortable et moderne.</p>
+                        <p>Diplômé de la Faculté de Médecine Dentaire de Paris, le Dr. Martin continue de se former aux dernières techniques et technologies pour offrir à ses patients les meilleurs traitements disponibles.</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-success me-3"></i>
+                                    <span>Équipement de pointe</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-success me-3"></i>
+                                    <span>Techniques modernes</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-success me-3"></i>
+                                    <span>Soins personnalisés</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-success me-3"></i>
+                                    <span>Environnement stérilisé</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6RM-oaddBjSTD1tQn2ZlARAnJCO_ZEe7R-kTsNB1bYeDYCsdsriAi2g4&s" alt="dentist picture" class="w-100">
+                </div>  
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats bg-warning">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="2500">0</span>
+                        <div class="stat-label">Patients Satisfaits</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="15">0</span>
+                        <div class="stat-label">Années d'Expérience</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="98">0</span>
+                        <div class="stat-label">% Taux de Satisfaction</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="24">0</span>
+                        <div class="stat-label">Heures d'Urgence</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="tarifs" class="section-padding">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">Nos Tarifs</div>
+            <div class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Des prix transparents et compétitifs pour tous vos besoins dentaires
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pricing-card">
+                        <h3 class="text-center mb-4">Consultation</h3>
+                        <div class="text-center mb-4">
+                            <span class="price">60€</span>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Examen complet</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Radiographies incluses</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Plan de traitement</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Conseils personnalisés</li>
+                        </ul>
+                        <div class="text-center">
+                            <a href="#rendez-vous" class="btn btn-outline-primary">Réserver</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="pricing-card featured">
+                        <h3 class="text-center mb-4">Nettoyage</h3>
+                        <div class="text-center mb-4">
+                            <span class="price">120€</span>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Détartrage complet</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Polissage des dents</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Fluor thérapeutique</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Conseils d'hygiène</li>
+                        </ul>
+                        <div class="text-center">
+                            <a href="#rendez-vous" class="btn btn-primary">Réserver</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="pricing-card">
+                        <h3 class="text-center mb-4">Blanchiment</h3>
+                        <div class="text-center mb-4">
+                            <span class="price">350€</span>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Traitement professionnel</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Résultats durables</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Suivi inclus</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Kit d'entretien</li>
+                        </ul>
+                        <div class="text-center">
+                            <a href="#rendez-vous" class="btn btn-outline-primary">Réserver</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="alert alert-info text-center" data-aos="fade-up">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Nous acceptons la plupart des mutuelles et proposons des facilités de paiement. 
+                        <strong>Devis gratuit sur demande.</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="rendez-vous" class="section-padding bg-primary">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="booking-form" data-aos="fade-up">
+                        <div class="section-title">Prendre Rendez-vous</div>
+                        <p class="text-center mb-4">Remplissez le formulaire ci-dessous et nous vous contacterons dans les plus brefs délais pour confirmer votre rendez-vous.</p>
+                        
+                        <div id="bookingForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="firstName" class="form-label">Prénom *</label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="lastName" class="form-label">Nom *</label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">Téléphone *</label>
+                                        <input type="tel" class="form-control" id="phone" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="service" class="form-label">Service souhaité *</label>
+                                        <select class="form-select" id="service" required>
+                                            <option value="">Choisir un service</option>
+                                            <option value="consultation">Consultation générale</option>
+                                            <option value="nettoyage">Nettoyage dentaire</option>
+                                            <option value="blanchiment">Blanchiment dentaire</option>
+                                            <option value="orthodontie">Orthodontie</option>
+                                            <option value="implant">Implant dentaire</option>
+                                            <option value="urgence">Urgence dentaire</option>
+                                            <option value="pediatrie">Dentisterie pédiatrique</option>
+                                            <option value="autre">Autre</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="preferredDate" class="form-label">Date préférée</label>
+                                        <input type="date" class="form-control" id="preferredDate" min="">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="preferredTime" class="form-label">Heure préférée</label>
+                                        <select class="form-select" id="preferredTime">
+                                            <option value="">Choisir un créneau</option>
+                                            <option value="08:00">08:00 - 09:00</option>
+                                            <option value="09:00">09:00 - 10:00</option>
+                                            <option value="10:00">10:00 - 11:00</option>
+                                            <option value="11:00">11:00 - 12:00</option>
+                                            <option value="14:00">14:00 - 15:00</option>
+                                            <option value="15:00">15:00 - 16:00</option>
+                                            <option value="16:00">16:00 - 17:00</option>
+                                            <option value="17:00">17:00 - 18:00</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="urgency" class="form-label">Niveau d'urgence</label>
+                                        <select class="form-select" id="urgency">
+                                            <option value="normal">Normal</option>
+                                            <option value="urgent">Urgent</option>
+                                            <option value="emergency">Urgence</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message complémentaire</label>
+                                <textarea class="form-control" id="message" rows="4" placeholder="Décrivez votre problème ou vos besoins spécifiques..."></textarea>
+                            </div>
+                            
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="consent" required>
+                                <label class="form-check-label" for="consent">
+                                    J'accepte que mes données personnelles soient utilisées pour traiter ma demande de rendez-vous *
+                                </label>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="button" class="btn btn-primary btn-lg" onclick="submitBooking()">
+                                    <i class="fas fa-calendar-plus me-2"></i>Envoyer la demande
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="bookingSuccess" style="display: none;" class="text-center">
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                                <h4>Demande envoyée avec succès !</h4>
+                                <p>Nous vous contacterons dans les 24 heures pour confirmer votre rendez-vous.</p>
+                                <button class="btn btn-outline-primary" onclick="resetForm()">Nouvelle demande</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">Nous Contacter</div>
+            <div class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Situés au cœur de la ville, nous sommes facilement accessibles
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="contact-info">
+                        <h4 class="mb-4">Informations de Contact</h4>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Adresse</strong><br>
+                                123 Avenue de la Santé<br>
+                                75014 Paris, France
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Téléphone</strong><br>
+                                <a href="tel:+33140123456">01 40 12 34 56</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong><br>
+                                <a href="mailto:contact@cabinetmartin.fr">contact@cabinetmartin.fr</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Horaires d'ouverture</strong><br>
+                                Lun - Ven: 8h00 - 18h00<br>
+                                Samedi: 9h00 - 16h00<br>
+                                Dimanche: Fermé
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info mt-4">
+                        <h5>Urgences Dentaires</h5>
+                        <p>Pour les urgences en dehors des heures d'ouverture, appelez le:</p>
+                        <a href="tel:+33606123456" class="btn btn-danger">
+                            <i class="fas fa-phone me-2"></i>06 06 12 34 56
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2625.8902935855935!2d2.323509315569773!3d48.8343266792843!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e6717b3a1e8b05%3A0x4e11b9e95a3d7f0c!2s123%20Avenue%20de%20la%20Sant%C3%A9%2C%2075014%20Paris%2C%20France!5e0!3m2!1sen!2sus!4v1635000000000!5m2!1sen!2sus"
+                            width="100%" 
+                            height="400" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h5>Transports</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-primary">Métro: Alésia (L4)</span>
+                            <span class="badge bg-primary">Bus: 88, 21</span>
+                            <span class="badge bg-success">Parking disponible</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketing Section -->
+    <section class="section-padding bg-primary text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <h2 class="mb-4">Pourquoi Choisir Notre Cabinet ?</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <i class="fas fa-award fa-2x me-3 text-warning"></i>
+                                <div>
+                                    <h5>Excellence Reconnue</h5>
+                                    <p class="mb-0">15 ans d'expérience et des centaines de patients satisfaits</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <i class="fas fa-cog fa-2x me-3 text-warning"></i>
+                                <div>
+                                    <h5>Technologie Moderne</h5>
+                                    <p class="mb-0">Équipements de dernière génération pour des soins précis</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <i class="fas fa-heart fa-2x me-3 text-warning"></i>
+                                <div>
+                                    <h5>Approche Humaine</h5>
+                                    <p class="mb-0">Écoute, bienveillance et soins personnalisés</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <i class="fas fa-clock fa-2x me-3 text-warning"></i>
+                                <div>
+                                    <h5>Disponibilité</h5>
+                                    <p class="mb-0">Horaires étendus et service d'urgence 24h/24</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center" data-aos="fade-left">
+                    <div class="floating-animation">
+                        <i class="fas fa-user-md" style="font-size: 8rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">Témoignages Patients</div>
+            <div class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Ce que disent nos patients de leur expérience
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-quote-left fa-2x text-primary"></i>
+                        </div>
+                        <p class="mb-4">"Un accueil chaleureux et des soins de qualité exceptionnelle. Le Dr. Martin a su me mettre en confiance dès la première visite."</p>
+                        <div class="d-flex justify-content-center mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <strong>Marie Dubois</strong>
+                        <br><small class="text-muted">Patiente depuis 3 ans</small>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-quote-left fa-2x text-primary"></i>
+                        </div>
+                        <p class="mb-4">"Cabinet moderne avec des équipements de pointe. Les traitements sont rapides et sans douleur. Je recommande vivement !"</p>
+                        <div class="d-flex justify-content-center mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <strong>Pierre Martin</strong>
+                        <br><small class="text-muted">Patient depuis 5 ans</small>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-quote-left fa-2x text-primary"></i>
+                        </div>
+                        <p class="mb-4">"Excellent suivi pour mes enfants. L'équipe est patiente et sait rassurer les plus jeunes. Merci pour votre professionnalisme !"</p>
+                        <div class="d-flex justify-content-center mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <strong>Sophie Leroy</strong>
+                        <br><small class="text-muted">Mère de famille</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <h5>Cabinet Dentaire Dr. Martin</h5>
+                    <p>Votre partenaire de confiance pour une santé bucco-dentaire optimale. Des soins de qualité dans une atmosphère moderne et rassurante.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h5>Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#services">Soins Généraux</a></li>
+                        <li><a href="#services">Dentisterie Esthétique</a></li>
+                        <li><a href="#services">Orthodontie</a></li>
+                        <li><a href="#services">Chirurgie Orale</a></li>
+                        <li><a href="#services">Urgences</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h5>Informations</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#apropos">À Propos</a></li>
+                        <li><a href="#tarifs">Tarifs</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Mentions Légales</a></li>
+                        <li><a href="#">Politique de Confidentialité</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h5>Contact</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i>123 Avenue de la Santé, 75014 Paris</li>
+                        <li><i class="fas fa-phone me-2"></i><a href="tel:+33140123456">01 40 12 34 56</a></li>
+                        <li><i class="fas fa-envelope me-2"></i><a href="mailto:contact@cabinetmartin.fr">contact@cabinetmartin.fr</a></li>
+                    </ul>
+                    
+                    <div class="mt-3">
+                        <strong>Urgences:</strong><br>
+                        <a href="tel:+33606123456" class="text-danger">06 06 12 34 56</a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Cabinet Dentaire Dr. Martin. Tous droits réservés.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Conçu avec <i class="fas fa-heart text-danger"></i> pour votre santé dentaire</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Set minimum date for booking form
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            const dateInput = document.getElementById('preferredDate');
+            if (dateInput) {
+                dateInput.min = tomorrow.toISOString().split('T')[0];
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 25px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Counter animation for stats
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-count'));
+            const increment = target / 100;
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current);
+            }, 20);
+        }
+
+        // Trigger counter animation when stats section is visible
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-number');
+                    counters.forEach(counter => {
+                        if (!counter.classList.contains('animated')) {
+                            animateCounter(counter);
+                            counter.classList.add('animated');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        // Booking form submission
+        function submitBooking() {
+            const form = document.getElementById('bookingForm');
+            const successMessage = document.getElementById('bookingSuccess');
+            
+            // Get form values
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const consent = document.getElementById('consent').checked;
+            
+            // Basic validation
+            if (!firstName || !lastName || !email || !phone || !service || !consent) {
+                alert('Veuillez remplir tous les champs obligatoires et accepter les conditions.');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Veuillez saisir une adresse email valide.');
+                return;
+            }
+            
+            // Simulate form submission
+            const submitButton = event.target;
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Envoi en cours...';
+            
+            setTimeout(() => {
+                form.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 2000);
+        }
+
+        // Reset booking form
+        function resetForm() {
+            const form = document.getElementById('bookingForm');
+            const successMessage = document.getElementById('bookingSuccess');
+            
+            // Reset form
+            form.reset();
+            form.style.display = 'block';
+            successMessage.style.display = 'none';
+            
+            // Reset submit button
+            const submitButton = form.querySelector('button');
+            submitButton.disabled = false;
+            submitButton.innerHTML = '<i class="fas fa-calendar-plus me-2"></i>Envoyer la demande';
+            
+            // Scroll back to form
+            form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Add loading animation to external links
+        document.querySelectorAll('a[href^="http"]').forEach(link => {
+            link.addEventListener('click', function() {
+                this.innerHTML += ' <i class="fas fa-external-link-alt fa-sm"></i>';
+            });
+        });
+
+        // Mobile menu auto-close
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarCollapse.classList.contains('show')) {
+                    const toggleButton = document.querySelector('.navbar-toggler');
+                    toggleButton.click();
+                }
+            });
+        });
+
+        // Add hover effects to service cards
+        document.querySelectorAll('.service-card, .pricing-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Navbar active link highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollY >= sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Add CSS for active nav links
+        const style = document.createElement('style');
+        style.textContent = `
+            .nav-link.active {
+                color: var(--primary-color) !important;
+                font-weight: 600;
+            }
+            .nav-link.active::after {
+                width: 80%;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
